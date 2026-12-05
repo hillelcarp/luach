@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="לוח שנה">
+  <title>לוח שנה</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Sign-in screen (Google mode only) -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <img src="icons/icon.svg" alt="" width="72" height="72">
+      <h2>לוח שנה</h2>
+      <p>קורסים ותזכורות, מסונכרנים בין המחשב לפלאפון.</p>
+      <button id="login-btn" class="btn primary big" type="button">התחברות עם Google</button>
+      <p class="fine">הנתונים נשמרים ביומן נפרד בחשבון Google שלך.</p>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="nav">
+        <button id="prev" class="icon-btn" type="button" aria-label="החודש הקודם" title="החודש הקודם">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1 id="month-title"></h1>
+        <button id="next" class="icon-btn" type="button" aria-label="החודש הבא" title="החודש הבא">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="actions">
+        <span id="sync" class="sync" aria-live="polite"></span>
+        <button id="today-btn" class="btn" type="button">היום</button>
+        <button id="courses-btn" class="btn" type="button">קורסים</button>
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="תפריט" title="תפריט">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="demo-banner" class="banner" hidden>מצב הדגמה: הנתונים נשמרים רק במכשיר הזה עד שמחברים את Google.</div>
+    <div class="weekdays" id="weekdays"></div>
+    <main id="grid" class="grid" aria-label="לוח חודשי"></main>
+  </div>
+
+  <!-- Day sheet: items of the day + quick reminder -->
+  <dialog id="day-dlg">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div>
+          <div id="day-title" class="dlg-title"></div>
+          <div id="day-holidays" class="dlg-sub hol-text"></div>
+        </div>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+      </div>
+      <div class="dlg-body">
+        <ul id="day-items" class="day-items"></ul>
+
+        <form id="rem-form" class="rem-form" autocomplete="off">
+          <div class="form-label" id="rem-form-label">תזכורת חדשה</div>
+          <input id="rem-text" class="input" type="text" placeholder="מה להזכיר?" enterkeyhint="done" maxlength="300">
+          <div class="row">
+            <div class="seg" role="group" aria-label="זמן">
+              <button type="button" data-mode="day" class="on">כל היום</button>
+              <button type="button" data-mode="time">בשעה</button>
+            </div>
+            <input id="rem-time" class="input time" type="time" value="09:00" hidden>
+            <input id="rem-date" class="input date" type="date" hidden>
+          </div>
+          <div class="form-label small">התראה</div>
+          <div id="rem-alerts" class="chips"></div>
+          <div class="form-actions">
+            <button id="rem-submit" type="submit" class="btn primary">הוספה</button>
+            <button id="rem-cancel-edit" type="button" class="btn" hidden>ביטול</button>
+          </div>
+        </form>
+
+        <button id="add-course-here" class="link-btn" type="button">+ קורס חדש שמתחיל ביום הזה</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Course editor -->
+  <dialog id="course-dlg">
+    <form id="course-form" class="dlg" autocomplete="off">
+      <div class="dlg-head">
+        <div id="course-title" class="dlg-title">קורס חדש</div>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+      </div>
+      <div class="dlg-body">
+        <label class="field">שם הקורס
+          <input id="c-name" class="input" type="text" required maxlength="60" placeholder="למשל: פייתון למתחילים">
+        </label>
+        <div class="field-row">
+          <label class="field">מפגש ראשון
+            <input id="c-first" class="input" type="date" required>
+          </label>
+          <label class="field narrow">מספר מפגשים
+            <input id="c-total" class="input" type="number" min="1" max="200" required inputmode="numeric">
+          </label>
+        </div>
+        <div class="field">צבע
+          <div id="c-colors" class="colors"></div>
+        </div>
+        <p id="c-preview" class="preview"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">שמירה</button>
+          <button id="c-delete" type="button" class="btn danger" hidden>מחיקת הקורס</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Course list -->
+  <dialog id="courses-dlg">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div class="dlg-title">הקורסים שלי</div>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+      </div>
+      <div class="dlg-body">
+        <div id="courses-list" class="courses-list"></div>
+        <button id="new-course-btn" class="btn primary wide" type="button">+ קורס חדש</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Menu -->
+  <dialog id="menu-dlg">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div class="dlg-title">הגדרות</div>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+      </div>
+      <div class="dlg-body menu">
+        <div id="menu-status" class="muted"></div>
+        <button id="refresh-btn" class="btn wide" type="button">רענון מהשרת</button>
+        <button id="logout-btn" class="btn wide" type="button" hidden>התנתקות מ-Google</button>
+        <button id="clear-demo-btn" class="btn wide danger" type="button" hidden>מחיקת נתוני ההדגמה</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
