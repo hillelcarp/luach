@@ -1,6 +1,6 @@
 // Keeps the app itself available offline and opens it instantly.
 // Calendar data always comes from the network (Google), never from this cache.
-const CACHE = 'lc-shell-v4';
+const CACHE = 'lc-shell-v5';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'fonts/Assistant.ttf', 'js/app.js', 'js/config.js', 'js/dates.js', 'js/model.js', 'js/store.js',

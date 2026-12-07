@@ -54,7 +54,7 @@ export class LocalStore {
     return all[i];
   }
   async remove(id) { this.save(this.load().filter((e) => e.id !== id)); }
-  async holidays() { return []; }
+  holidays(timeMin, timeMax) { return hebcalHolidays(timeMin, timeMax); }
   clear() { localStorage.removeItem(DEMO_KEY); }
 }
 
@@ -122,11 +122,18 @@ export const Auth = {
 // ---------- Google Calendar store ----------
 
 const API = 'https://www.googleapis.com/calendar/v3';
-const HOLIDAY_CALENDARS = [
-  'iw.jewish#holiday@group.v.calendar.google.com',
-  'he.jewish#holiday@group.v.calendar.google.com',
-  'en.jewish#holiday@group.v.calendar.google.com',
-];
+// Jewish and Israeli holidays in Hebrew, from Hebcal (free, no key, nothing personal is sent).
+// Google's holiday calendar names them in the account's language, often English.
+export async function hebcalHolidays(timeMin, timeMax) {
+  const u = new URL('https://www.hebcal.com/hebcal');
+  const q = { v: 1, cfg: 'json', i: 'on', lg: 'he', maj: 'on', min: 'on', mf: 'on', mod: 'on', nx: 'on', ss: 'on',
+    start: timeMin.slice(0, 10), end: timeMax.slice(0, 10) };
+  for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
+  const res = await fetch(u);
+  if (!res.ok) throw new Error(`Hebcal: ${res.status}`);
+  const { items = [] } = await res.json();
+  return items.map((it) => ({ date: it.date.slice(0, 10), title: it.hebrew || it.title }));
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class GoogleStore {
@@ -209,19 +216,5 @@ export class GoogleStore {
     catch (e) { if (e.status !== 404 && e.status !== 410) throw e; }
   }
 
-  async holidays(timeMin, timeMax) {
-    const cached = localStorage.getItem('lc-holiday-cal');
-    const candidates = cached ? [cached] : HOLIDAY_CALENDARS;
-    for (const cal of candidates) {
-      try {
-        const items = await this.listAll(cal, { timeMin, timeMax, singleEvents: true });
-        localStorage.setItem('lc-holiday-cal', cal);
-        return items.map((ev) => ({ date: ev.start.date || ev.start.dateTime.slice(0, 10), title: ev.summary }));
-      } catch (e) {
-        if (e instanceof AuthError) throw e;
-        if (cached) localStorage.removeItem('lc-holiday-cal');
-      }
-    }
-    return [];
-  }
+  holidays(timeMin, timeMax) { return hebcalHolidays(timeMin, timeMax); }
 }
