@@ -207,7 +207,7 @@ function renderDayItems() {
         <div class="main"><div class="t">${esc(it.name)}</div><div class="s">מפגש ${it.idx} מתוך ${it.total}</div></div>
         <div class="acts">
           <button class="btn" type="button" data-act="cancel" data-id="${it.id}">ביטול מפגש</button>
-          <button class="icon-btn" type="button" data-act="course" data-id="${it.id}" title="עריכת הקורס" aria-label="עריכת הקורס">✎</button>
+          <button class="icon-btn" type="button" data-act="course" data-id="${it.id}" title="עריכת הקורס" aria-label="עריכת הקורס"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg></button>
         </div></li>`;
     }
     if (it.kind === 'cancelled') {
@@ -219,10 +219,10 @@ function renderDayItems() {
     const alertNames = it.alerts.map((a) => M.ALERTS[a][it.time ? 'timed' : 'untimed']).join(' · ');
     return `<li class="di${it.done ? ' done' : ''}">
       <button class="check${it.done ? ' on' : ''}" type="button" data-act="done" data-id="${it.id}" aria-label="${it.done ? 'סימון כלא בוצע' : 'סימון כבוצע'}"></button>
-      <div class="main"><div class="t">${it.time ? `${it.time} · ` : ''}${esc(it.text)}</div>${alertNames ? `<div class="s">🔔 ${esc(alertNames)}</div>` : ''}</div>
+      <div class="main"><div class="t">${it.time ? `${it.time} · ` : ''}${esc(it.text)}</div>${alertNames ? `<div class="s">התראה: ${esc(alertNames)}</div>` : ''}</div>
       <div class="acts">
-        <button class="icon-btn" type="button" data-act="edit" data-id="${it.id}" title="עריכה" aria-label="עריכה">✎</button>
-        <button class="icon-btn" type="button" data-act="delete" data-id="${it.id}" title="מחיקה" aria-label="מחיקה">🗑</button>
+        <button class="icon-btn" type="button" data-act="edit" data-id="${it.id}" title="עריכה" aria-label="עריכה"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg></button>
+        <button class="icon-btn" type="button" data-act="delete" data-id="${it.id}" title="מחיקה" aria-label="מחיקה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button>
       </div></li>`;
   }).join('');
   $('#day-items').innerHTML = html;

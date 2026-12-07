@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5f2">
+  <meta name="theme-color" content="#231c18">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="לוח שנה">
@@ -29,25 +29,25 @@
     <header class="topbar">
       <div class="nav">
         <button id="prev" class="icon-btn" type="button" aria-label="החודש הקודם" title="החודש הקודם">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
         </button>
         <h1 id="month-title"></h1>
         <button id="next" class="icon-btn" type="button" aria-label="החודש הבא" title="החודש הבא">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
       </div>
       <div class="actions">
         <span id="sync" class="sync" aria-live="polite"></span>
-        <button id="today-btn" class="btn" type="button">היום</button>
-        <button id="courses-btn" class="btn" type="button">קורסים</button>
-        <button id="menu-btn" class="icon-btn" type="button" aria-label="תפריט" title="תפריט">
-          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg>
+        <button id="today-btn" class="tool" type="button">היום</button>
+        <button id="courses-btn" class="tool" type="button">קורסים</button>
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="הגדרות" title="הגדרות">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2L14.93 4.93L19.07 4.93L19.07 9.07L22 12L19.07 14.93L19.07 19.07L14.93 19.07L12 22L9.07 19.07L4.93 19.07L4.93 14.93L2 12L4.93 9.07L4.93 4.93L9.07 4.93Z M8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0"/></svg>
         </button>
       </div>
     </header>
     <div id="demo-banner" class="banner" hidden>מצב הדגמה: הנתונים נשמרים רק במכשיר הזה עד שמחברים את Google.</div>
     <div class="weekdays" id="weekdays"></div>
-    <main id="grid" class="grid" aria-label="לוח חודשי"></main>
+    <div class="grid-frame"><main id="grid" class="grid" aria-label="לוח חודשי"></main></div>
   </div>
 
   <!-- Day sheet: items of the day + quick reminder -->
@@ -58,7 +58,7 @@
           <div id="day-title" class="dlg-title"></div>
           <div id="day-holidays" class="dlg-sub hol-text"></div>
         </div>
-        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="dlg-body">
         <ul id="day-items" class="day-items"></ul>
@@ -92,7 +92,7 @@
     <form id="course-form" class="dlg" autocomplete="off">
       <div class="dlg-head">
         <div id="course-title" class="dlg-title">קורס חדש</div>
-        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="dlg-body">
         <label class="field">שם הקורס
@@ -123,7 +123,7 @@
     <div class="dlg">
       <div class="dlg-head">
         <div class="dlg-title">הקורסים שלי</div>
-        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="dlg-body">
         <div id="courses-list" class="courses-list"></div>
@@ -137,7 +137,7 @@
     <div class="dlg">
       <div class="dlg-head">
         <div class="dlg-title">הגדרות</div>
-        <button class="icon-btn close" type="button" data-close aria-label="סגירה">✕</button>
+        <button class="icon-btn close" type="button" data-close aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="dlg-body menu">
         <div id="menu-status" class="muted"></div>

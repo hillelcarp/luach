@@ -1,14 +1,14 @@
 // Keeps the app itself available offline and opens it instantly.
 // Calendar data always comes from the network (Google), never from this cache.
-const CACHE = 'lc-shell-v1';
+const CACHE = 'lc-shell-v3';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
-  'js/app.js', 'js/config.js', 'js/dates.js', 'js/model.js', 'js/store.js',
+  'fonts/Assistant.ttf', 'js/app.js', 'js/config.js', 'js/dates.js', 'js/model.js', 'js/store.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
